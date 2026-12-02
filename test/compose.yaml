@@ -1,7 +1,7 @@
 # Local parity mirror of the Railway template: two services, n8n plus
 # Postgres, wired the same way template.json wires them, with test-only
 # placeholder credentials. Sibling of the n8n 3 test mirror; same shape,
-# stable 2.x pin.
+# 2.x maintenance line on the floating "2" tag.
 #
 # NOTE: local Docker is unavailable in the current environment, so this
 # file has NOT been run locally. It is a mirror for review and for
@@ -22,7 +22,7 @@ services:
     environment: { POSTGRES_USER: n8n, POSTGRES_PASSWORD: testpw, POSTGRES_DB: n8n }
     volumes: [pg:/var/lib/postgresql/data]
   n8n:
-    image: n8nio/n8n:2.49.8
+    image: n8nio/n8n:2
     environment:
       DB_TYPE: postgresdb
       DB_POSTGRESDB_HOST: postgres

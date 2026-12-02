@@ -1,20 +1,23 @@
-# Deploy and Host n8n 2 on Railway
+# Deploy and Host n8n on Railway
 
 n8n is a workflow automation platform. You connect apps, APIs and AI
 models into workflows that run on triggers, on schedules, or when you
-call them. Version 2 is the stable line: the newest non-prerelease 2.x
-release, pinned to an exact tag.
+call them. Version 2 is the maintenance line: new deploys get the
+newest 2.x release, 2.50.6 today, via the floating "2" tag, which
+stays inside the 2.x line.
 
-This is the stable-line sibling of the n8n 3 template. The two differ
-by pin only: same two services, same variables, same regular-mode
-shape. n8n 3 is the breaking next major, still in pre-release; n8n 2
-is the line for users who want the current stable release.
+This is the 2.x sibling of the n8n 3 template. The two differ by
+version line only: same two services, same variables, same
+regular-mode shape. n8n 3 is the current major, stable since
+1 December 2026; the 2.x line is for workflows that still need the
+legacy nodes version 3 removed, or for staying on 2.x while it
+keeps receiving security fixes.
 
-## About Hosting n8n 2
+## About Hosting n8n
 
-This template runs the official n8n image at an exact pinned version,
-stated on this page and in the repo, with a Postgres database. Two
-services:
+This template runs the official n8n image at the current 2.x
+release, 2.50.6 today, stated on this page and in the repo, with a
+Postgres database. Two services:
 
 - **n8n**: the editor, the API and workflow execution. The only service
   with a public URL.
@@ -22,14 +25,15 @@ services:
   own volume. This is the state that matters, and it survives
   redeploys. Local files written inside the n8n container do not.
 
-The pin matters. A redeploy gives you the same n8n you tested, never a
-surprise upgrade. Version bumps are deliberate, retested, and noted in
-the repo.
+The version is the floating "2" tag, so new deploys always get the
+newest 2.x release and never a 3.x build. The repo records the
+version it resolved to on the last live test, and the version watch
+retests each new 2.x release.
 
 ## Why Deploy
 
-- You get n8n 2 itself, not an unnamed version. The page and the repo
-  state the exact tag.
+- You get n8n itself, not an unnamed version. The page and the repo
+  state the exact version.
 - The parts people usually get wrong are already set: the encryption
   key is generated, the public address is wired to your Railway domain,
   and execution data pruning is on, so the database does not grow
@@ -39,13 +43,13 @@ the repo.
 
 ## What is included
 
-- n8n at the pinned tag (see Status below), from the official image
-  `n8nio/n8n`
+- n8n at the current 2.x release, 2.50.6 (see Status below), from
+  the official image `n8nio/n8n`
 - Postgres 18 with SSL, from Railway's own Postgres image, on a volume
 - A generated encryption key for stored credentials
 - Webhook and OAuth callback addresses wired to your Railway domain
-- Task runners, on by default in n8n 2 (JavaScript Code nodes; the
-  Python runner is unverified on this pin)
+- Task runners, on by default in n8n (JavaScript Code nodes; the
+  Python runner is unverified on the current release)
 - Execution data pruning: 14 days, at most 10,000 executions
 
 ## After you deploy
@@ -71,13 +75,14 @@ key is not in it.
 
 ## Coming from n8n 1.x
 
-n8n 2 is the current stable line, so deploying it fresh involves no
-breaking upgrade. If you are moving an existing 1.x instance to this
-template, back up your database and your current encryption key first.
-Support for 1.x ends on 31 December 2026, and 2.x keeps security fixes
-for 12 months after 3.0 stable ships. This template is a fresh install;
-it does not migrate an existing database. The sibling n8n 3 template
-is the path when you are ready for the next major.
+The 2.x line is the maintenance line, so deploying it fresh involves
+no breaking upgrade. If you are moving an existing 1.x instance to
+this template, back up your database and your current encryption key
+first. Support for 1.x ends on 31 December 2026, and 2.x keeps
+security fixes for 12 months from December 2026, when 3.0 went
+stable. This template is a fresh install; it does not migrate an
+existing database. The sibling n8n 3 template is the path when you
+are ready for the current major.
 
 ## Trade-offs, stated plainly
 
@@ -90,19 +95,26 @@ is the path when you are ready for the next major.
   history live in Postgres and survive redeploys. Files a workflow
   writes inside the n8n container are gone at the next redeploy; send
   anything you need to keep to storage outside the container.
-- **No live test on this pin yet.** See Status below.
+- **Redeployed in early December? Read this.** n8n tagged 3.4.1 as
+  stable on 1 December 2026, and for a short window this template's
+  old tag served 3.x. If you redeployed then and your instance came
+  up on 3.x, the move is one way: a database migrated by 3.x cannot
+  go back to 2.x. Restore from a backup taken before the redeploy,
+  or move forward to the n8n 3 template. New deploys from this page
+  get 2.x only.
+- **Live tested 2026-11-30 on 2.49.9.** Owner setup, webhook proof
+  before and after an n8n-only restart. See Status below.
 - **You run it.** Database backups, the encryption key backup, and
   watching disk use past the pruning window are yours.
 
 ## Status
 
-This template currently pins n8n **2.49.8**, the newest non-prerelease
-2.x tag, published 2026-11-27. It is a DRAFT until Ahmed says publish.
-No live Railway deploy has run on this pin yet: the sibling n8n 3 draft
-passed its live test on 2026-11-23 with the identical shape, which is
-evidence about the shape, not a pass for this image. This pin gets its
-own fresh live test before the template is published. The version you
-are getting is always the version stated here and in the repo.
+This template uses the floating **"2"** tag (n8nio/n8n:2), so new
+deploys always get the newest 2.x release and never a 3.x build. As
+of 2026-12-02 that is **2.50.6**. The 2.x line is the maintenance
+line: security fixes for 12 months from December 2026. The version
+you are getting is always the newest 2.x release at deploy time; the
+repo records the version it resolved to on the last live test.
 
 ## Common Use Cases
 
@@ -112,7 +124,7 @@ are getting is always the version stated here and in the repo.
 - AI workflows that summarize, classify and route messages with the
   model you choose
 
-## Dependencies for n8n 2 Hosting
+## Dependencies for n8n Hosting
 
 - Postgres (included)
 - Nothing else. Model provider keys are optional, and only needed for
